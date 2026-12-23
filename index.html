@@ -1,1 +1,120 @@
-﻿
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ed;color:#20221e;font-family:Arial,sans-serif;font-size:14px}
+main{max-width:1100px;margin:auto;padding:20px}
+header{background:#191c19;color:white;border-radius:23px;padding:25px;position:relative;overflow:hidden}
+.brand{font-size:10px;letter-spacing:2px;font-weight:700;color:#c2e300}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:-1.5px;margin:15px 0 8px;line-height:1.08}
+header p{color:#bfc3bb;line-height:1.5;margin:0;max-width:490px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 22px}
+.stat{background:white;border:1px solid #e7e5dc;border-radius:16px;padding:15px}
+.stat b{display:block;font-size:29px;letter-spacing:-1px}
+.stat span{font-size:11px;color:#666b60}
+.stat:first-child{background:#c2e300;border-color:#c2e300}
+.stat:first-child span{color:#333b10}
+nav{display:flex;gap:6px;overflow:auto;padding-bottom:10px;scrollbar-width:none}
+button,a{font:inherit;cursor:pointer;transition:.2s}
+button{border:0;background:transparent;color:inherit}
+nav button{white-space:nowrap;border-radius:30px;padding:10px 15px;background:#e8e6df;font-size:12px;font-weight:600}
+nav button.active{background:#191c19;color:white}
+.section{display:flex;justify-content:space-between;align-items:center;margin:15px 0}
+.section h2{font-size:18px;letter-spacing:-.5px;margin:0}
+small{font-size:11px;color:#73766e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:13px}
+.card{background:white;border:1px solid #e4e3dc;border-radius:20px;padding:19px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.icon{width:42px;height:42px;border-radius:13px;background:#191c19;color:#c2e300;display:grid;place-items:center;font-weight:700;font-size:19px}
+.tag{background:#edf4cf;color:#4b5a14;padding:6px 9px;border-radius:7px;font-size:10px;font-weight:bold}
+.source{font-size:10px;color:#787c71;letter-spacing:1.2px;margin-top:18px;font-weight:bold}
+h3{font-size:20px;letter-spacing:-.6px;margin:6px 0 9px}
+p{line-height:1.55}
+.desc{color:#666a61;margin:0 0 14px;font-size:13px}
+.use{background:#f5f4ef;border-radius:12px;padding:13px;margin-bottom:15px;font-size:13px;line-height:1.5}
+.use strong{display:block;font-size:10px;letter-spacing:1px;margin-bottom:6px}
+.actions{display:flex;gap:8px;margin-top:auto}
+.actions>*{flex:1;text-align:center;font-weight:bold;font-size:12px;padding:12px 5px;border-radius:10px;text-decoration:none}
+.open{background:#191c19;color:white}
+.more{background:#edf0e7;color:#242621}
+.details{font-size:13px;line-height:1.6;padding-top:13px;border-top:1px solid #eee;margin-top:13px}
+.details ul{padding-left:17px;margin:6px 0 12px}
+.details p{margin:6px 0;color:#666}
+.flow{background:#20231f;color:white;border-radius:20px;padding:20px;margin-top:22px}
+.flow h2{font-size:20px;margin:0 0 6px}
+.flow p{color:#bfc3bb;font-size:13px}
+.step{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 0;width:100%;border-bottom:1px solid #383c36}
+.step:last-child{border:0}
+.step i{font-style:normal;background:#c2e300;color:#191c19;border-radius:50%;width:31px;height:31px;display:grid;place-items:center;flex-shrink:0;font-size:12px;font-weight:bold}
+.step b{display:block;font-size:14px;margin-bottom:4px}
+.step span{color:#c4c7bf;font-size:12px}
+.step em{margin-left:auto;color:#c2e300;font-style:normal}
+.refs{display:grid;gap:8px}
+.refs a{background:white;color:#222;text-decoration:none;border-radius:12px;padding:16px;display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4}
+.refs a b{color:#65751a}
+footer{color:#71746c;font-size:11px;line-height:1.6;margin:20px 0}
+@media(max-width:480px){main{padding:12px}header{padding:21px}.stat{padding:12px}.stat b{font-size:25px}.stat span{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">ADRIELE ALMEIDA / A FILHA DOS ROBÔS</div>
+<h1>Instagram<br><span style="color:#c2e300">no Automático.</span></h1>
+<p>Mapa de tecnologias para o seu CRM, produção de conteúdo e orquestração de agentes.</p>
+</header>
+<div class="stats">
+<div class="stat"><b>05</b><span>Projetos mapeados</span></div>
+<div class="stat"><b>02</b><span>Prioritários</span></div>
+<div class="stat"><b>03</b><span>Referências extras</span></div>
+</div>
+<nav id="filters"></nav>
+<div class="section" id="heading"><h2>Projetos encontrados</h2><small id="count"></small></div>
+<div class="grid" id="cards"></div>
+<div class="flow">
+<div class="brand">ARQUITETURA SUGERIDA</div>
+<h2 style="margin-top:10px">Como tudo se conecta</h2>
+<p>Toque em cada etapa para visualizar a tecnologia correspondente.</p>
+<div id="steps"></div>
+</div>
+<div class="section"><h2>Pesquisa complementar</h2></div>
+<div class="refs">
+<a href="https://www.youtube.com/watch?v=RrQJqr7Wkxs" target="_blank" rel="noopener"><span><b>YOUTUBE</b><br>Automação de uma agência de marketing com n8n</span><span>↗</span></a>
+<a href="https://www.youtube.com/watch?v=8yF3MB-uPes" target="_blank" rel="noopener"><span><b>YOUTUBE</b><br>Automação de redes sociais com n8n</span><span>↗</span></a>
+<a href="https://www.reddit.com/r/agency/comments/1xddibk/what_do_you_look_for_in_a_social_media_management/" target="_blank" rel="noopener"><span><b>REDDIT</b><br>Gestão de conteúdo e aprovação para agências</span><span>↗</span></a>
+</div>
+<footer>Pesquisa de 21/12/2026 · As prioridades refletem a aderência estimada ao seu trabalho. Projetos identificados por pesquisa, com instalação, integração e funcionamento ainda pendentes de validação prática.</footer>
+</main>
+<script>
+const data=[
+{n:"Agent Mission Control OS",i:"01",s:"GitHub",c:"Orquestração",p:true,d:"Gerenciamento de agentes de inteligência artificial, tarefas e projetos persistentes.",u:"Evoluir o seu Maestro, Orquestrador e Robôs para uma operação centralizada.",f:["Distribuição de tarefas entre agentes","Histórico de execução e eventos","Versionamento de entregas","Aprovação humana","Separação entre clientes"],t:"Python, FastAPI, LangGraph e Next.js",v:"Testar a recuperação de tarefas interrompidas e a integração com seus executores Python.",l:"https://github.com/eyeszik/agent-mission-control-os"},
+{n:"Marketing Agency OS",i:"02",s:"GitHub",c:"Instagram",p:true,d:"Plataforma de gestão de conteúdo para agências de marketing.",u:"Ampliar o painel da Iron Supply para atender sua marca e todos os seus clientes.",f:["Cadastro de marcas e clientes","Identidade visual e voz da marca","Produção de conteúdo com IA","Aprovação e reprovação","Agendamento via Postiz"],t:"Supabase, PostgreSQL e Postiz",v:"Verificar a maturidade do código, a separação entre clientes e a publicação real. O repositório consultado tinha quatro commits.",l:"https://github.com/ABDigitalServices/marketing-agency-os"},
+{n:"ChatHub",i:"03",s:"GitHub",c:"Memória",d:"Servidor MCP para compartilhar conversas entre diferentes assistentes de IA.",u:"Criar uma memória compartilhada entre ChatGPT, Claude, Gemini e agentes compatíveis.",f:["Compartilhamento entre assistentes","Armazenamento de conversas","Integração via MCP","Opções de armazenamento local e em nuvem"],t:"MCP, GitHub, S3 e Dropbox",v:"Confirmar a compatibilidade com a Dot e a forma de registrar conversas automaticamente.",l:"https://github.com/grokify/chathub"},
+{n:"ChatGPT Conversations Sync",i:"04",s:"GitHub",c:"Coleta",d:"Extensão para sincronização incremental de conversas do ChatGPT.",u:"Manter o CRM atualizado com conversas novas ou alteradas depois da primeira carga.",f:["Sincronização incremental","Arquivos JSON e Markdown","Atualização por conversa","Inventário completo quando necessário"],t:"Chrome, JavaScript e File System Access",v:"Depende de navegador e sessão disponíveis. Avaliar execução em ambiente de nuvem e permissões antes de instalar.",l:"https://github.com/XReyRobert/chatgpt-conversations-sync-chrome-extension"},
+{n:"ChatGPT to SQLite",i:"05",s:"PyPI",c:"Coleta",d:"Pacote Python para transformar conversas exportadas em um banco de dados pesquisável.",u:"Processar a primeira leva de milhares de mensagens e preparar sua importação para o CRM.",f:["Importação em massa","Leitura de conversations.json","Banco de dados local","Consultas estruturadas"],t:"Python e SQLite",v:"Testar o arquivo exportado, a deduplicação e a transferência para Supabase.",l:"https://pypi.org/project/chatgpt-to-sqlite/"}
+];
+const filters=["Todos","Prioritários","Instagram","Orquestração","Memória","Coleta","PyPI"];
+const el=id=>document.getElementById(id);
+function render(filter="Todos"){
+el("filters").innerHTML=filters.map(f=>`<button class="${f===filter?'active':''}" onclick="render('${f}')">${f}</button>`).join("");
+let list=data.filter(x=>filter==="Todos"||(filter==="Prioritários"&&x.p)||x.c===filter||x.s===filter);
+el("count").textContent=list.length+" de 5";
+el("cards").innerHTML=list.map(x=>`<article class="card" id="project${x.i}">
+<div class="top"><div class="icon">${x.i}</div><span class="tag">${x.p?"★ Prioritário":x.c}</span></div>
+<div class="source">${x.s.toUpperCase()} · ${x.c.toUpperCase()}</div>
+<h3>${x.n}</h3><p class="desc">${x.d}</p>
+<div class="use"><strong>APLICAÇÃO NO SEU TRABALHO</strong>${x.u}</div>
+<div class="actions"><button class="more" onclick="toggle(this,'${x.i}')" aria-expanded="false">Ver recursos ＋</button><a class="open" href="${x.l}" target="_blank" rel="noopener">Abrir ${x.s} ↗</a></div>
+<div class="details" id="d${x.i}" hidden><b>Recursos identificados</b><ul>${x.f.map(f=>`<li>${f}</li>`).join("")}</ul><b>Tecnologias</b><p>${x.t}</p><b>O que precisamos validar</b><p>${x.v}</p></div></article>`).join("");
+}
+function toggle(b,id){let d=el("d"+id);d.hidden=!d.hidden;b.textContent=d.hidden?"Ver recursos ＋":"Recolher −";b.setAttribute("aria-expanded",String(!d.hidden))}
+const steps=[["Carga histórica","Python e ChatGPT to SQLite","05"],["Atualização periódica","ChatGPT Conversations Sync","04"],["Memória compartilhada","ChatHub e banco central proposto","03"],["Distribuição de tarefas","Agent Mission Control OS","01"],["Criação, aprovação e postagem","Marketing Agency OS","02"]];
+el("steps").innerHTML=steps.map((s,i)=>`<button class="step" onclick="go('${s[2]}')"><i>${i+1}</i><div><b>${s[0]}</b><span>${s[1]}</span></div><em>↗</em></button>`).join("");
+function go(id){render();let card=el("project"+id);toggle(card.querySelector("button"),id);card.scrollIntoView({behavior:"smooth",block:"start"})}
+render();
+</script>
+</body>
+</html>
